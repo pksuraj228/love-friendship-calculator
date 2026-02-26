@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love & Friendship Calculator</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Animated Background Container -->
+<div id="bg-animation"></div>
+
+<!-- HOME -->
+<section id="home" class="page active-page">
+  <div class="glass-card text-center">
+    <h1 class="hero-title">Discover Your Connection 💫</h1>
+    <p class="hero-sub">Love or Friendship — Let the magic calculate it ✨</p>
+
+    <button class="btn main-btn love-btn" onclick="openLove()">❤️ Love Calculator</button>
+    <button class="btn main-btn friend-btn" onclick="openFriend()">🤝 Friendship Calculator</button>
+  </div>
+</section>
+
+<!-- LOVE -->
+<section id="loveForm" class="page d-none">
+  <div class="glass-card text-center">
+    <h2 class="mb-4">❤️ Love Calculator</h2>
+
+    <div class="row g-4 justify-content-center text-start">
+      <div class="col-12 col-md-5">
+        <label>Your Name</label>
+        <input type="text" id="yourName" class="form-control custom-input">
+        <div class="radio-group">
+          <label><input type="radio" name="yourGender" value="male"> Male</label>
+          <label><input type="radio" name="yourGender" value="female"> Female</label>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-5">
+        <label>Partner / Crush</label>
+        <input type="text" id="partnerName" class="form-control custom-input">
+        <div class="radio-group">
+          <label><input type="radio" name="partnerGender" value="male"> Male</label>
+          <label><input type="radio" name="partnerGender" value="female"> Female</label>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn premium-btn mt-4" onclick="calculateLove()">Calculate ❤️</button>
+  </div>
+</section>
+
+<!-- FRIEND -->
+<section id="friendForm" class="page d-none">
+  <div class="glass-card text-center">
+    <h2 class="mb-4">🤝 Friendship Calculator</h2>
+
+    <div class="row g-4 justify-content-center text-start">
+      <div class="col-12 col-md-5">
+        <label>Your Name</label>
+        <input type="text" id="friend1" class="form-control custom-input">
+        <div class="radio-group">
+          <label><input type="radio" name="friendGender1" value="male"> Male</label>
+          <label><input type="radio" name="friendGender1" value="female"> Female</label>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-5">
+        <label>Friend Name</label>
+        <input type="text" id="friend2" class="form-control custom-input">
+        <div class="radio-group">
+          <label><input type="radio" name="friendGender2" value="male"> Male</label>
+          <label><input type="radio" name="friendGender2" value="female"> Female</label>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn premium-btn mt-4" onclick="calculateFriend()">Calculate 🤝</button>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="resultScreen" class="page d-none">
+  <div class="glass-card text-center">
+
+    <h2 id="resultTitle"></h2>
+    <div id="resultNames" class="result-names mt-2"></div>
+
+    <div class="progress-wrapper">
+      <svg class="progress-ring" width="200" height="200">
+        <circle class="progress-ring-bg" cx="100" cy="100" r="85" stroke-width="12"/>
+        <circle class="progress-ring-fill" cx="100" cy="100" r="85" stroke-width="12"/>
+      </svg>
+      <div class="progress-text">
+        <span id="percent">0%</span>
+      </div>
+    </div>
+
+    <p id="resultMessage" class="mt-3"></p>
+
+    <div class="result-actions">
+     <button class="btn btn-save" onclick="saveResult()">💾 Save</button>
+<button class="btn btn-download" onclick="downloadResults()">⬇ Download</button>
+<button class="btn btn-clear" onclick="clearResults()">🗑 Clear</button>
+<button class="btn btn-back" onclick="goHome()">← Back</button>
+    </div>
+
+    <div id="savedResults" class="saved-results-wrapper"></div>
+
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
